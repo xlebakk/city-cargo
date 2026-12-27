@@ -57,6 +57,8 @@ for (const [, path] of html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) {
   assert.ok((await offline(path))?.length, path);
 }
 assert.equal(offline('v1/orders'), undefined);
+assert.equal(offline('api/receipts'), undefined);
+assert.equal(offline('api/admin/receipts'), undefined);
 assert.equal(offline('./', { method: 'POST' }), undefined);
 assert.equal(offline('./', { mode: 'navigate', headers: new Headers({ authorization: 'test' }) }), undefined);
 assert.equal(offline('https://other.example/'), undefined);

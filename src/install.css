@@ -59,3 +59,15 @@ html:has(.install-guide[open]) { overflow: hidden; }
 @media (pointer: coarse) {
   .search input, .lost-input .field input, .chat-input input { font-size: 16px; }
 }
+.cc-login-links { display: grid; grid-template-columns: .78fr 1.22fr; gap: 8px; margin-bottom: 10px; }
+.cc-login-links a.btn-primary, .cc-login-links a.open-demo {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0;
+  padding: 11px 5px; text-decoration: none; font-size: .9375rem; text-align: center;
+}
+.cc-login-links a.open-demo { color: var(--text); }
+.login .install-btn { background: var(--green-soft); color: var(--brand-hi); box-shadow: none; min-height: 46px; font-size: .9375rem; }
+.cc-demo-link { display: block; margin: -4px 0 20px; color: var(--brand-hi); text-align: center; font-size: .9375rem; font-weight: 700; }
+@media(max-width:360px) {
+  .cc-login-links a.open-demo,.login .install-btn { font-size: .875rem; }
+  .login-actions .link { padding-inline: 6px; }
+}

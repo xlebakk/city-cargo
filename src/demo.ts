@@ -1,3 +1,4 @@
+import { RATE } from './cargo/price';
 import type { Order, Tariff, Warehouse, Profile, ChatMessage, Notification } from './types';
 
 export const DEMO_PROFILE: Profile = {
@@ -9,18 +10,16 @@ export const DEMO_PROFILE: Profile = {
 
 // mirrors the real "Список трек-кодов" screen
 export const DEMO_ORDERS: Order[] = [
-  { id: 1, track_code: 'DEMO000001', created_at: '2026-11-25T01:01:00', status: 'received_china', status_label: 'Получено в Китае', weight: 2.58, volume: null, amount: 85, currency: 'TJS', paid: false },
-  { id: 2, track_code: 'DEMO000002', created_at: '2026-11-25T06:01:00', status: 'received_china', status_label: 'Получено в Китае', weight: 2.98, volume: null, amount: 98, currency: 'TJS', paid: false },
-  { id: 3, track_code: 'DEMO000003', created_at: '2026-11-16T06:04:00', status: 'received_china', status_label: 'Получено в Китае', weight: 0.08, volume: null, amount: 10, currency: 'TJS', paid: false },
-  { id: 4, track_code: 'DEMO000004', created_at: '2026-11-16T05:18:00', status: 'received_china', status_label: 'Получено в Китае', weight: 1.4, volume: null, amount: 39, currency: 'TJS', paid: false },
-  { id: 5, track_code: 'DEMO000005', created_at: '2026-11-16T08:18:00', status: 'received_china', status_label: 'Получено в Китае', weight: 3.2, volume: null, amount: 110, currency: 'TJS', paid: false },
-  { id: 6, track_code: 'DEMO000006', created_at: '2026-11-15T19:40:00', status: 'received_china', status_label: 'Получено в Китае', weight: 1.1, volume: null, amount: 32, currency: 'TJS', paid: false },
+  { id: 1, track_code: 'DEMO000001', created_at: '2026-11-25T01:01:00', status: 'received_china', status_label: 'Получено в Китае', weight: 2.58, volume: null, amount: 77.4, currency: 'TJS', paid: false },
+  { id: 2, track_code: 'DEMO000002', created_at: '2026-11-25T06:01:00', status: 'received_china', status_label: 'Получено в Китае', weight: 2.98, volume: null, amount: 89.4, currency: 'TJS', paid: false },
+  { id: 3, track_code: 'DEMO000003', created_at: '2026-11-16T06:04:00', status: 'received_china', status_label: 'Получено в Китае', weight: 0.08, volume: null, amount: 2.4, currency: 'TJS', paid: false },
+  { id: 4, track_code: 'DEMO000004', created_at: '2026-11-16T05:18:00', status: 'received_china', status_label: 'Получено в Китае', weight: 1.4, volume: null, amount: 42, currency: 'TJS', paid: false },
+  { id: 5, track_code: 'DEMO000005', created_at: '2026-11-16T08:18:00', status: 'received_china', status_label: 'Получено в Китае', weight: 3.2, volume: null, amount: 96, currency: 'TJS', paid: false },
+  { id: 6, track_code: 'DEMO000006', created_at: '2026-11-15T19:40:00', status: 'received_china', status_label: 'Получено в Китае', weight: 1.1, volume: null, amount: 33, currency: 'TJS', paid: false },
 ];
 
 export const DEMO_TARIFFS: Tariff[] = [
-  { idx: 1, from: 0, to: 20, price: 3.5, currency: 'USD' },
-  { idx: 2, from: 20, to: 30, price: 3.2, currency: 'USD' },
-  { idx: 3, from: 30, to: null, price: 3.0, currency: 'USD' },
+  { idx: 1, from: 0, to: null, price: RATE, currency: 'TJS' },
 ];
 
 export const CN_WAREHOUSE = {

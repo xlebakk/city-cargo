@@ -18,15 +18,15 @@ function Instructions() {
     <ol className="install-steps">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5v12h14V9h-3M12 15V2m-4 4 4-4 4 4" /></svg>
-        <span>В Safari нажмите <b>«Поделиться»</b>. Если кнопки нет, откройте меню страницы.</span>
+        <span>В Safari нажмите <b>«Поделиться»</b> в меню страницы.</span>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M7 12h10M12 7v10" /></svg>
-        <span>Выберите <b>«На экран „Домой“»</b> в списке действий.</span>
+        <span>Выберите <b>«На экран „Домой“»</b>.</span>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
-        <span>Если видите <b>«Открыть как веб-приложение»</b>, включите этот режим. Нажмите <b>«Добавить»</b>.</span>
+        <span>Нажмите <b>«Добавить»</b>. Оставьте включённым «Открыть как веб-приложение», если есть такой пункт.</span>
       </li>
     </ol>
   );
@@ -52,7 +52,7 @@ export function InstallApp({ inOptions = false }: { inOptions?: boolean }) {
     <>
       <button className={inOptions ? 'opt-item install-option' : 'btn-primary install-btn'} onClick={install}>
         {inOptions && <span className="opt-ico"><InstallIcon /></span>}
-        <span className={inOptions ? 'opt-name' : undefined}>Установить приложение</span>
+        <span className={inOptions ? 'opt-name' : undefined}>{isAppleMobile ? 'Как установить' : 'Установить приложение'}</span>
         {inOptions ? <span className="chev"><Chevron /></span> : <InstallIcon />}
       </button>
       <dialog ref={guide} className="install-guide" aria-labelledby="install-title"

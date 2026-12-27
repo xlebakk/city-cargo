@@ -74,17 +74,16 @@ export default function Login() {
       <div className="form">
         {step === 'phone' && !showPhone ? (
           <>
-            <h2>Попробуйте City Cargo</h2>
-            <p className="desc">Проверьте тарифы и отследите тестовые посылки без регистрации.</p>
-            <InstallApp />
-            <button className={showInstall ? 'open-demo' : 'btn-primary'} onClick={() => { setMode('demo'); login(DEMO_PROFILE); }}>
-              Открыть демо {!showInstall && <ArrowRight />}
-            </button>
+            <h2>Личный кабинет</h2>
+            <p className="desc">Получайте чеки за доставку и проверяйте вес каждого отправления.</p>
+            <div className="cc-login-links">
+              <a href="/?cabinet" className="btn-primary">Войти</a>
+              <a href="/?cabinet=new" className="open-demo">Создать кабинет</a>
+            </div>
+            {showInstall && <InstallApp />}
             <div className="login-actions">
-              <button className="link" onClick={() => {
-                setMode(mode);
-                setShowPhone(true);
-              }}>{LIVE_READY ? 'Войти по номеру' : 'Попробовать вход по номеру'}</button>
+              <button className="link" onClick={() => { setMode('demo'); login(DEMO_PROFILE); }}>Открыть демо</button>
+              <button className="link" onClick={() => { setMode(mode); setShowPhone(true); }}>Тестовый вход</button>
             </div>
             <PhoneQR />
           </>

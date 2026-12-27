@@ -37,7 +37,7 @@ const SHOT = import.meta.env.DEV ? new URLSearchParams(location.search).get('sho
 const TABS: Tab[] = ['home', 'chat', 'orders', 'bonus', 'options'];
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [authed, setAuthed] = useState<boolean>(!!getToken() || (!!SHOT && SHOT !== 'login'));
+  const [authed, setAuthed] = useState<boolean>((!!getToken() && sessionStorage.getItem('cc-demo') === '1' && !location.search) || (!!SHOT && SHOT !== 'login'));
   const [mode, setModeState] = useState<Mode>(getMode());
   const [profile, setProfile] = useState<Profile>(DEMO_PROFILE);
   const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
@@ -65,7 +65,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: Store = {
     authed, mode, profile, warehouses, pickup, tab, stack,
-    login: (p) => { if (!getToken()) setToken('demo-token'); setModeState(getMode()); setProfile(p); setAuthed(true); },
+    login: (p) => { sessionStorage.setItem('cc-demo', '1'); if (!getToken()) setToken('demo-token'); setModeState(getMode()); setProfile(p); setAuthed(true); },
     signOut: () => { setToken(null); setAuthed(false); setStack([]); setTab('home'); },
     switchMode: (m) => { persistMode(m); setModeState(m); setToken(null); setAuthed(false); setStack([]); setTab('home'); },
     setPickup: (w) => { setPickupState(w); },

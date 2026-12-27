@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { getTariffs, calcDelivery } from '../api';
+import { getTariffs } from '../api';
 import type { Tariff } from '../types';
+import { parseGrams, charge } from '../cargo/price';
 import { Calc, Chart, Box, Tag } from '../icons';
 import { PageHead, Hero } from '../components';
 
@@ -14,16 +15,14 @@ export default function Calculator() {
   useEffect(() => { getTariffs().then(setTariffs).catch(() => {}); }, []);
 
   const run = () => {
-    const value = weight.trim().replace(',', '.');
-    const w = Number(value);
-    if (!/^\d*\.?\d+$/.test(value) || !Number.isFinite(w) || w <= 0) {
+    const grams = parseGrams(weight);
+    if (!grams) {
       setResult(null);
-      setError('Введите вес больше нуля.');
+      setError('Введите положительный вес с точностью до грамма.');
       return;
     }
-    if (!tariffs.length) return;
     setError('');
-    setResult(calcDelivery(w, tariffs));
+    setResult(charge(grams) / 100);
   };
 
   return (
@@ -60,8 +59,8 @@ export default function Calculator() {
             {result !== null && (
               <div className="result" role="status">
                 <div className="k">Примерная стоимость</div>
-                <div className="v">{result.toFixed(2).replace('.', ',')} <small>USD</small></div>
-                <div className="s">≈ {Math.round(result * 10.9)} TJS · {weight} кг</div>
+                <div className="v">{result.toFixed(2).replace('.', ',')} <small>с.</small></div>
+                <div className="s">{weight} кг × {tariffs[0]?.price} с./кг</div>
               </div>
             )}
           </div>
@@ -75,7 +74,7 @@ export default function Calculator() {
               {tariffs.map((t) => (
                 <div key={t.idx} className="glabel">
                   <span>{t.to === null ? `от ${t.from} кг` : `${t.from} – ${t.to} кг`}</span>
-                  <span className="gval">{t.price.toFixed(2).replace('.', ',')} USD/кг</span>
+                  <span className="gval">{t.price.toFixed(2).replace('.', ',')} с./кг</span>
                 </div>
               ))}
             </div>

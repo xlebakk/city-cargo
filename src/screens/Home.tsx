@@ -100,6 +100,7 @@ export default function Home() {
         </div>
       </div>
 
+      <a className="cc-demo-link" href="/?cabinet">Перейти в личный кабинет</a>
       <div className="quick-row">
         {quicks.map((q) => (
           <button key={q.label} className="quick" onClick={q.onClick}>
@@ -114,7 +115,7 @@ export default function Home() {
           <button className="slide s1" onClick={() => push('calc')}>
             <div>
               <div className="eyebrow">Китай → Душанбе</div>
-              <h2>Доставка<br />от 3 $ за кг</h2>
+              <h2>Доставка<br />30 с. за кг</h2>
             </div>
             <div className="row">
               <span className="cta">Рассчитать <ArrowRight /></span>

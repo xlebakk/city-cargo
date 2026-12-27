@@ -9,3 +9,5 @@
 *.jks
 *.keystore
 google-services.json
+
+/.wrangler/

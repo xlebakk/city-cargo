@@ -1,6 +1,7 @@
 import { useStore } from '../store';
 import { User, Globe, Pin, Doc, Ban, Truck, Shield, Star, Chevron, Phone, Chat } from '../icons';
 import { Avatar } from '../components';
+import { InstallApp } from '../InstallApp';
 import logo from '../assets/logo-white.png';
 
 export default function Options() {
@@ -33,6 +34,7 @@ export default function Options() {
 
       <div className="group-label">Аккаунт</div>
       <div className="opt-group">
+        <InstallApp inOptions />
         <Item icon={<User />} color="#6E9BFF" soft="var(--blue-soft)" name="Личные данные" onClick={() => push('profile')} />
         <Item icon={<Pin />} color="#8FD43A" soft="var(--green-soft)" name="Пункт выдачи" onClick={() => push('pickup')} />
         <Item icon={<Doc />} color="#A48BFF" soft="var(--purple-soft)" name="История заказов" onClick={() => push('orderlist')} />

@@ -33,7 +33,7 @@ const Ctx = createContext<Store>(null as any);
 export const useStore = () => useContext(Ctx);
 
 // preview helper: ?shot=home | ?shot=orders | ?shot=page:orderlist (desktop screenshots only)
-const SHOT = new URLSearchParams(location.search).get('shot');
+const SHOT = import.meta.env.DEV ? new URLSearchParams(location.search).get('shot') : null;
 const TABS: Tab[] = ['home', 'chat', 'orders', 'bonus', 'options'];
 
 export function StoreProvider({ children }: { children: ReactNode }) {

@@ -182,7 +182,7 @@ export default function Home() {
           <div className="addr-val long">{CN_WAREHOUSE.address} {id}</div>
           <button className="copy-btn" aria-label="Копировать адрес склада" onClick={() => copy(`${CN_WAREHOUSE.address} ${id}`, 'Адрес скопирован')}><Copy /></button>
         </div>
-        <div className="warn"><AlertCircle /> Всегда указывайте ваш ID {id} — без него посылку не получится идентифицировать.</div>
+        <div className="warn"><AlertCircle /> {mode === 'demo' ? 'Это тестовый адрес. Не отправляйте на него посылки.' : <>Всегда указывайте ваш ID {id} — без него посылку не получится идентифицировать.</>}</div>
       </div>
 
       <div className="sec-head" style={{ marginTop: 26 }}>

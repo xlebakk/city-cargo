@@ -514,7 +514,7 @@ img { display: block; }
 /* ---------- Login ---------- */
 .app-login { max-width: none; background: radial-gradient(ellipse at 80% 0, #1c3528, transparent 64%), var(--bg); }
 .login {
-  width: min(100%, 480px); min-height: 100dvh; margin-inline: auto;
+  width: min(100%, 480px); min-height: 100vh; min-height: 100dvh; margin-inline: auto;
   display: grid; grid-template-rows: minmax(344px, 1fr) auto; gap: 12px;
   padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
 }

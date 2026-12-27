@@ -24,7 +24,7 @@ export default function ChatScreen() {
     setMessages((m) => [...m, { id: Date.now(), text: t, mine: true, time: now() }]);
     setText('');
     setTimeout(() => {
-      setMessages((m) => [...m, { id: Date.now() + 1, text: 'Спасибо! Оператор City Cargo ответит в течение нескольких минут.', mine: false, time: now() }]);
+      setMessages((m) => [...m, { id: Date.now() + 1, text: 'Это тестовый чат. Сообщения видны только вам.', mine: false, time: now() }]);
     }, 900);
   };
 
@@ -34,7 +34,7 @@ export default function ChatScreen() {
         <div className="ch"><img src={mark} alt="" /></div>
         <div>
           <h3>Поддержка City Cargo</h3>
-          <p>Онлайн · отвечаем за 5 минут</p>
+          <p>Демочат · автоматические ответы</p>
         </div>
       </div>
 

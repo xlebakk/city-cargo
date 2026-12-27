@@ -3,9 +3,12 @@ import { useStore } from '../store';
 import { sendCode, verifyCode, setMode, ApiError, LIVE_READY } from '../api';
 import { DEMO_PROFILE } from '../demo';
 import { ArrowRight } from '../icons';
+import { InstallApp, PhoneQR } from '../InstallApp';
+import { useInstallVisible } from '../pwa';
 import mark from '../assets/mark-white.png';
 
 export default function Login() {
+  const showInstall = useInstallVisible();
   const { login } = useStore();
   const [showPhone, setShowPhone] = useState(false);
   const [step, setStep] = useState<'phone' | 'code'>('phone');
@@ -72,9 +75,10 @@ export default function Login() {
         {step === 'phone' && !showPhone ? (
           <>
             <h2>Попробуйте City Cargo</h2>
-            <p className="desc">Посмотрите, как устроены заказы, тарифы и отслеживание доставки.</p>
-            <button className="btn-primary" onClick={() => { setMode('demo'); login(DEMO_PROFILE); }}>
-              Открыть демо <ArrowRight />
+            <p className="desc">Проверьте тарифы и отследите тестовые посылки без регистрации.</p>
+            <InstallApp />
+            <button className={showInstall ? 'open-demo' : 'btn-primary'} onClick={() => { setMode('demo'); login(DEMO_PROFILE); }}>
+              Открыть демо {!showInstall && <ArrowRight />}
             </button>
             <div className="login-actions">
               <button className="link" onClick={() => {
@@ -82,16 +86,17 @@ export default function Login() {
                 setShowPhone(true);
               }}>{LIVE_READY ? 'Войти по номеру' : 'Попробовать вход по номеру'}</button>
             </div>
+            <PhoneQR />
           </>
         ) : step === 'phone' ? (
           <>
             <h2>Вход в аккаунт</h2>
-            <p className="desc">{mode === 'demo' ? 'Тестовый вход без SMS.' : 'Мы отправим SMS с кодом подтверждения.'}</p>
+            <p className="desc">{mode === 'demo' ? 'Тестовый вход без SMS. Можно ввести любые цифры.' : 'Мы отправим SMS с кодом подтверждения.'}</p>
             <label className="field-label" htmlFor="login-phone">Номер телефона</label>
             <div className="phone-field">
               <span className="cc">+992</span>
               <input
-                id="login-phone" type="tel" inputMode="numeric" autoComplete="tel-national"
+                id="login-phone" type="tel" inputMode="numeric" autoComplete={mode === 'demo' ? 'off' : 'tel-national'}
                 placeholder="00 000 00 00" value={phone} disabled={busy}
                 onChange={(e) => setPhone(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && submitPhone()}

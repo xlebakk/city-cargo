@@ -1,0 +1,61 @@
+/* Browser installation and the small-screen layout */
+.login .open-demo {
+  display: block; width: 100%; min-height: 48px; margin-top: 10px;
+  border: 1px solid rgba(193,235,172,.22); border-radius: 14px;
+  background: rgba(231,255,222,.045); font-size: 1rem; font-weight: 800;
+}
+.open-demo:active { background: var(--surface-3); }
+.install-option .opt-ico { color: var(--brand-hi); background: var(--green-soft); }
+.install-qr { display: none; }
+@media (min-width: 860px) {
+  .install-qr {
+    display: flex; align-items: center; gap: 18px; margin-top: 18px; padding-top: 24px;
+    text-align: left; border-top: 1px solid var(--line-strong);
+  }
+  .install-qr svg { width: 111px; height: 111px; border-radius: 10px; }
+  .install-qr strong { font-size: 1rem; line-height: 1.28; font-weight: 800; }
+  .install-qr p { color: var(--text-2); font-size: .875rem; font-weight: 600; margin: 7px 0 0; line-height: 1.5; }
+}
+.install-guide {
+  position: fixed; inset: 0; width: min(420px, 100% - 28px); max-width: none;
+  max-height: calc(100% - 32px - var(--safe-top) - var(--safe-bottom));
+  margin: auto; padding: 0; border: 1px solid rgba(199,238,164,.24); border-radius: 26px;
+  color: var(--text); background: linear-gradient(150deg,#1c3025,var(--solid) 64%);
+  overscroll-behavior: contain; box-shadow: 0 24px 80px #0007;
+}
+.install-guide::backdrop { background: rgba(3,9,6,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html:has(.install-guide[open]) { overflow: hidden; }
+.install-panel { padding: 22px; }
+.install-heading { display: flex; align-items: center; gap: 14px; }
+.install-heading img { border-radius: 13px; }
+.install-heading h2 { margin: 0; flex: 1; font-size: 1.25rem; letter-spacing: -.04em; line-height: 1.18; font-weight: 800; }
+.install-close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; background: var(--surface-2); border-radius: 50%; }
+.install-guide svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.install-steps, .install-instructions { margin: 24px 0; padding: 0; color: #cfdbd2; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.install-steps li { display: flex; align-items: flex-start; gap: 14px; }
+.install-steps li + li { margin-top: 18px; }
+.install-steps li svg { color: var(--brand-hi); }
+.install-guide b { color: var(--text); font-weight: 800; }
+.install-guide .btn-primary { justify-content: center; min-height: 48px; padding: 12px; }
+@media (max-width: 859px) {
+  .install-guide { width: 100%; margin: auto auto 0; border-radius: 26px 26px 0 0; border-bottom: 0; }
+  .install-panel { padding-bottom: calc(20px + var(--safe-bottom)); }
+}
+@media (max-width: 859px) and (max-height: 740px) {
+  .login { grid-template-rows: minmax(262px, 1fr) auto; gap: 10px; }
+  .login .brand { --stage-pad: 17px; }
+  .brand-copy { padding-block: 12px; }
+  .brand-copy h1 { font-size: 36px; }
+  .login .sub { margin-top: 8px; font-size: 13px; max-width: 23ch; }
+  .login .form { padding: 16px; }
+  .login .desc { margin-bottom: 14px; }
+  .login .btn-primary { min-height: 48px; }
+}
+@media (max-width: 859px) and (max-height: 600px) {
+  .login { grid-template-rows: minmax(180px, 1fr) auto; }
+  .login .brand-copy { padding: 6px 0; }
+  .login .sub { display: none; }
+}
+@media (pointer: coarse) {
+  .search input, .lost-input .field input, .chat-input input { font-size: 16px; }
+}
